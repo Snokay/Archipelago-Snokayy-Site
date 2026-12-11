@@ -4,20 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Snokayy · Archipelago & mods</title>
-<meta name="description" content="Mondes Archipelago et mods de Snokayy : Resident Evil Village, FNaF Security Breach, Ratchet & Clank, Secret of the Mimic.">
-<meta property="og:title" content="Snokayy · Archipelago & mods">
+<meta name="description" content="Mondes Archipelago et mods de Snokayy : Resident Evil Village, FNaF Security Breach, Ratchet &amp; Clank, Secret of the Mimic.">
+<meta property="og:title" content="Snokayy · Archipelago &amp; mods">
 <meta property="og:image" content="assets/banner_re8.jpg">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home">
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#"><span class="mark">S</span><span>Snokayy<small>Archipelago &amp; mods</small></span></a>
-    <nav>
-      <a href="#projets" data-fr="Projets" data-en="Projects">Projets</a>
-      <a href="#comment" data-fr="Comment jouer" data-en="How to play">Comment jouer</a>
-      <a href="#aide" data-fr="Aide" data-en="Help">Aide</a>
-      <a href="#credits" data-fr="Crédits" data-en="Credits">Crédits</a>
+    <a class="brand" href="index.html"><span class="mark">S</span><span>Snokayy<small>Archipelago &amp; mods</small></span></a>
+    <nav><a href="index.html#projets" class="on" data-fr="Projets" data-en="Projects">Projets</a><a href="projets.html" data-fr="Tous les projets" data-en="All projects">Tous les projets</a><a href="index.html#comment" data-fr="Comment jouer" data-en="How to play">Comment jouer</a><a href="index.html#aide" data-fr="Aide" data-en="Help">Aide</a><a href="index.html#credits" data-fr="Crédits" data-en="Credits">Crédits</a>
       <button id="lang" class="lang" aria-label="Language">EN</button>
       <a class="btn sm" href="https://discord.gg/yqKUMMkWhr" target="_blank" rel="noopener">Discord</a>
     </nav>
@@ -25,15 +21,11 @@
 </header>
 
 <section class="hero">
-  <div class="mosaic" aria-hidden="true">
-    <img src="assets/banner_re8.jpg" alt=""><img src="assets/banner_sb.jpg" alt="">
-    <img src="assets/banner_naruto.jpg" alt=""><img src="assets/banner_sotm.jpg" alt=""><img src="assets/banner_re8_hall.jpg" alt="">
-  </div>
+  <div class="slides" aria-hidden="true"><img src="assets/hero_re8.jpg" alt="" class="on" data-title="Resident Evil Village" data-c="#c8a86a"><img src="assets/hero_sb.jpg" alt="" data-title="Five Nights at Freddy's: Security Breach" data-c="#ff3fa4"><img src="assets/hero_tod.jpg" alt="" data-title="Ratchet &amp; Clank: Tools of Destruction" data-c="#ff8a2a"><img src="assets/hero_sotm.jpg" alt="" data-title="SuperStar Mod · Secret of the Mimic" data-c="#f5a623"><img src="assets/hero_naruto.jpg" alt="" data-title="Naruto Shippuden: Ultimate Ninja Storm 3 Full Burst" data-c="#ff7a1a"><img src="assets/hero_re8_hall.jpg" alt="" data-title="Resident Evil Village" data-c="#c8a86a"></div>
   <div class="wrap hero-in">
     <p class="eyebrow" data-fr="Mondes Archipelago · Mods" data-en="Archipelago worlds · Mods">Mondes Archipelago · Mods</p>
     <h1 data-fr="Tes jeux préférés,<br><span>en multiworld.</span>" data-en="Your favorite games,<br><span>in a multiworld.</span>">Tes jeux préférés,<br><span>en multiworld.</span></h1>
-    <p class="lead" data-fr="Des mondes Archipelago et des mods faits avec soin. Chaque projet a son launcher : il installe tout, se met à jour tout seul et lance le jeu."
-       data-en="Archipelago worlds and mods made with care. Every project has its own launcher: it installs everything, updates itself and starts the game.">Des mondes Archipelago et des mods faits avec soin. Chaque projet a son launcher : il installe tout, se met à jour tout seul et lance le jeu.</p>
+    <p class="lead" data-fr="Des mondes Archipelago et des mods faits avec soin. Chaque projet a son launcher : il installe tout, se met à jour tout seul et lance le jeu." data-en="Archipelago worlds and mods made with care. Every project has its own launcher: it installs everything, updates itself and starts the game.">Des mondes Archipelago et des mods faits avec soin. Chaque projet a son launcher : il installe tout, se met à jour tout seul et lance le jeu.</p>
     <div class="row">
       <a class="btn" href="#projets" data-fr="Voir les projets" data-en="Browse projects">Voir les projets</a>
       <a class="btn ghost" href="https://discord.gg/yqKUMMkWhr" target="_blank" rel="noopener" data-fr="Rejoindre le Discord" data-en="Join the Discord">Rejoindre le Discord</a>
@@ -45,90 +37,68 @@
       <div><dt>FR · EN</dt><dd data-fr="launchers et guides" data-en="launchers and guides">launchers et guides</dd></div>
     </dl>
   </div>
+  <div class="wrap slide-ui"><span class="now"></span><div class="dots"><button aria-label="Resident Evil Village" class="on"></button><button aria-label="Five Nights at Freddy's: Security Breach"></button><button aria-label="Ratchet &amp; Clank: Tools of Destruction"></button><button aria-label="SuperStar Mod · Secret of the Mimic"></button><button aria-label="Naruto Shippuden: Ultimate Ninja Storm 3 Full Burst"></button><button aria-label="Resident Evil Village"></button></div></div>
 </section>
 
 <main class="wrap">
 <section id="projets">
   <div class="head">
-    <h2 data-fr="Projets" data-en="Projects">Projets</h2>
-    <div class="filters" role="tablist">
-      <button class="on" data-filter="all" data-fr="Tous" data-en="All">Tous</button>
-      <button data-filter="ap">Archipelago</button>
-      <button data-filter="mod" data-fr="Mods" data-en="Mods">Mods</button>
-    </div>
+    <div><p class="kicker" data-fr="À la une" data-en="Featured">À la une</p><h2 data-fr="Projets" data-en="Projects">Projets</h2></div>
+    <a class="btn ghost" href="projets.html" data-fr="Tous les projets →" data-en="All projects →">Tous les projets →</a>
   </div>
-  <div class="grid">
-
-    <article class="card" data-kind="ap" style="--c:#c8a86a">
+  <div class="featured">
+    <article class="card big" data-kind="ap" style="--c:#c8a86a">
       <div class="banner"><img src="assets/banner_re8.jpg" alt="Resident Evil Village" loading="lazy"><img class="logo wide" src="assets/re8.png" alt=""></div>
       <div class="body">
-        <div class="tags"><span class="tag">Archipelago</span><span class="tag hl">Alpha</span><span class="tag">PC · Steam</span></div>
+        <div class="tags"><span class="tag">Archipelago</span><span class="tag hl" data-fr="Alpha" data-en="Alpha">Alpha</span><span class="tag">PC · Steam</span></div>
         <h3>Resident Evil Village</h3>
-        <p data-fr="Objets, trésors et armes du village mélangés dans le multiworld. Objectif au choix : Mère Miranda ou les quatre Seigneurs."
-           data-en="Items, treasures and weapons of the village shuffled into the multiworld. Goal of your choice: Mother Miranda or the four Lords.">Objets, trésors et armes du village mélangés dans le multiworld. Objectif au choix : Mère Miranda ou les quatre Seigneurs.</p>
+        <p data-fr="Objets, trésors et armes du village mélangés dans le multiworld. Objectif au choix : Mère Miranda ou les quatre Seigneurs." data-en="Items, treasures and weapons of the village shuffled into the multiworld. Goal of your choice: Mother Miranda or the four Lords.">Objets, trésors et armes du village mélangés dans le multiworld. Objectif au choix : Mère Miranda ou les quatre Seigneurs.</p>
         <p class="tools">REFramework · lua-apclientpp · PopTracker</p>
-        <div class="row">
-          <a class="btn sm" href="https://github.com/Snokay/Archipelago-RE-Village/releases/latest" target="_blank" rel="noopener" data-fr="Télécharger" data-en="Download">Télécharger</a>
-          <a class="btn sm ghost" href="https://github.com/Snokay/Archipelago-RE-Village/blob/main/SETUP_GUIDE.md" target="_blank" rel="noopener" data-fr="Guide" data-en="Guide">Guide</a>
-        </div>
+        <div class="row"><a class="btn sm" href="https://github.com/Snokay/Archipelago-RE-Village/releases/latest" target="_blank" rel="noopener" data-fr="Télécharger" data-en="Download">Télécharger</a><a class="btn sm ghost" href="https://github.com/Snokay/Archipelago-RE-Village/blob/main/SETUP_GUIDE.md" target="_blank" rel="noopener" data-fr="Guide d'installation" data-en="Setup guide">Guide d'installation</a></div>
       </div>
-    </article>
-
+    </article></div>
+  <div class="grid">
     <article class="card" data-kind="ap" style="--c:#ff3fa4">
       <div class="banner"><img src="assets/banner_sb.jpg" alt="Five Nights at Freddy's: Security Breach" loading="lazy"><img class="logo" src="assets/sb.png" alt=""></div>
       <div class="body">
-        <div class="tags"><span class="tag">Archipelago</span><span class="tag hl">Alpha</span><span class="tag">PC · Steam</span></div>
+        <div class="tags"><span class="tag">Archipelago</span><span class="tag hl" data-fr="Alpha" data-en="Alpha">Alpha</span><span class="tag">PC · Steam</span></div>
         <h3>Five Nights at Freddy's: Security Breach</h3>
-        <p data-fr="Le Pizzaplex en randomizer : cartes de sécurité, améliorations de Freddy et cadeaux deviennent des objets Archipelago."
-           data-en="The Pizzaplex as a randomizer: security badges, Freddy upgrades and gifts become Archipelago items.">Le Pizzaplex en randomizer : cartes de sécurité, améliorations de Freddy et cadeaux deviennent des objets Archipelago.</p>
+        <p data-fr="Le Pizzaplex en randomizer : cartes de sécurité, améliorations de Freddy et cadeaux deviennent des objets Archipelago." data-en="The Pizzaplex as a randomizer: security badges, Freddy upgrades and gifts become Archipelago items.">Le Pizzaplex en randomizer : cartes de sécurité, améliorations de Freddy et cadeaux deviennent des objets Archipelago.</p>
         <p class="tools">UE4SS · PopTracker</p>
-        <div class="row">
-          <a class="btn sm" href="https://github.com/Snokay/Archipelago-FNAF-SB/releases/latest" target="_blank" rel="noopener" data-fr="Télécharger" data-en="Download">Télécharger</a>
-          <a class="btn sm ghost" href="https://github.com/Snokay/Archipelago-FNAF-SB/blob/main/SETUP_GUIDE.md" target="_blank" rel="noopener" data-fr="Guide" data-en="Guide">Guide</a>
-        </div>
+        <div class="row"><a class="btn sm" href="https://github.com/Snokay/Archipelago-FNAF-SB/releases/latest" target="_blank" rel="noopener" data-fr="Télécharger" data-en="Download">Télécharger</a><a class="btn sm ghost" href="https://github.com/Snokay/Archipelago-FNAF-SB/blob/main/SETUP_GUIDE.md" target="_blank" rel="noopener" data-fr="Guide d'installation" data-en="Setup guide">Guide d'installation</a></div>
       </div>
     </article>
-
-    <article class="card" data-kind="ap" style="--c:#4fb8ff">
-      <div class="banner fallback tod"><img class="hero-logo" src="assets/tod_logo.png" alt="Ratchet &amp; Clank: Tools of Destruction Archipelago"><div class="icons" aria-hidden="true"><img src="assets/tod.png" alt=""><img src="assets/tod_icons/RYNO_IV.png" alt=""><img src="assets/tod_icons/Combuster.png" alt=""><img src="assets/tod_icons/Fusion_Grenade.png" alt=""><img src="assets/tod_icons/Mr_Zurkon.png" alt=""><img src="assets/tod_icons/Predator_Launcher.png" alt=""><img src="assets/tod_icons/Groovitron.png" alt=""><img src="assets/tod_icons/Plasma_Beasts.png" alt=""></div></div>
+    <article class="card" data-kind="ap" style="--c:#ff8a2a">
+      <div class="banner"><img src="assets/banner_tod.jpg" alt="Ratchet &amp; Clank: Tools of Destruction" loading="lazy"><img class="logo wide" src="assets/tod_logo.png" alt=""></div>
       <div class="body">
-        <div class="tags"><span class="tag">Archipelago</span><span class="tag hl">Alpha</span><span class="tag">PS3 · RPCS3</span></div>
+        <div class="tags"><span class="tag">Archipelago</span><span class="tag hl" data-fr="Alpha" data-en="Alpha">Alpha</span><span class="tag">PS3 · RPCS3</span></div>
         <h3>Ratchet &amp; Clank: Tools of Destruction</h3>
-        <p data-fr="Armes progressives, gadgets et planètes en multiworld, jusqu'au Tachyon."
-           data-en="Progressive weapons, gadgets and planets in the multiworld, all the way to Tachyon.">Armes progressives, gadgets et planètes en multiworld, jusqu'au Tachyon.</p>
+        <p data-fr="Armes progressives, gadgets et planètes en multiworld, jusqu'au Tachyon." data-en="Progressive weapons, gadgets and planets in the multiworld, all the way to Tachyon.">Armes progressives, gadgets et planètes en multiworld, jusqu'au Tachyon.</p>
         <p class="tools">RPCS3 · PopTracker</p>
-        <div class="row">
-          <a class="btn sm" href="https://github.com/Snokay/Archipelago-Ratchet-Clank-TOD/releases" target="_blank" rel="noopener" data-fr="Télécharger" data-en="Download">Télécharger</a>
-        </div>
+        <div class="row"><a class="btn sm" href="https://github.com/Snokay/Archipelago-Ratchet-Clank-TOD/releases" target="_blank" rel="noopener" data-fr="Télécharger" data-en="Download">Télécharger</a></div>
       </div>
     </article>
-
     <article class="card" data-kind="mod" style="--c:#f5a623">
-      <div class="banner"><img src="assets/banner_sotm.jpg" alt="Five Nights at Freddy's: Secret of the Mimic" loading="lazy"><img class="logo wide" src="assets/sotm.png" alt=""></div>
+      <div class="banner"><img src="assets/banner_sotm.jpg" alt="SuperStar Mod · Secret of the Mimic" loading="lazy"><img class="logo wide" src="assets/sotm.png" alt=""></div>
       <div class="body">
-        <div class="tags"><span class="tag">Mod</span><span class="tag">PC · Steam</span></div>
+        <div class="tags"><span class="tag">Mod</span><span class="tag hl" data-fr="Disponible" data-en="Available">Disponible</span><span class="tag">PC · Steam</span></div>
         <h3>SuperStar Mod · Secret of the Mimic</h3>
-        <p data-fr="Une difficulté extrême pour FNaF: Secret of the Mimic, inspirée du Superstar Mode de blanana pour Security Breach."
-           data-en="An extreme difficulty for FNaF: Secret of the Mimic, inspired by blanana's Superstar Mode for Security Breach.">Une difficulté extrême pour FNaF: Secret of the Mimic, inspirée du Superstar Mode de blanana pour Security Breach.</p>
+        <p data-fr="Une difficulté extrême pour FNaF: Secret of the Mimic, inspirée du Superstar Mode de blanana pour Security Breach." data-en="An extreme difficulty for FNaF: Secret of the Mimic, inspired by blanana's Superstar Mode for Security Breach.">Une difficulté extrême pour FNaF: Secret of the Mimic, inspirée du Superstar Mode de blanana pour Security Breach.</p>
         <p class="tools">UE4SS</p>
-        <div class="row">
-          <a class="btn sm" href="https://github.com/Snokay/SuperStar-Mod-FNAFSOTM/releases/latest" target="_blank" rel="noopener" data-fr="Télécharger" data-en="Download">Télécharger</a>
-        </div>
+        <div class="row"><a class="btn sm" href="https://github.com/Snokay/SuperStar-Mod-FNAFSOTM/releases/latest" target="_blank" rel="noopener" data-fr="Télécharger" data-en="Download">Télécharger</a></div>
       </div>
-    </article>
-
-
-    <article class="card soon" data-kind="ap" style="--c:#ff8a2a">
+    </article></div>
+  <div class="featured">
+    <article class="card big rev soon" data-kind="ap" style="--c:#ff7a1a">
       <div class="banner"><img src="assets/banner_naruto.jpg" alt="Naruto Shippuden: Ultimate Ninja Storm 3 Full Burst" loading="lazy"><span class="badge" data-fr="Bientôt" data-en="Coming soon">Bientôt</span></div>
       <div class="body">
         <div class="tags"><span class="tag">Archipelago</span><span class="tag hl" data-fr="En développement" data-en="In development">En développement</span><span class="tag">PC · Steam</span></div>
         <h3>Naruto Shippuden: Ultimate Ninja Storm 3 Full Burst</h3>
-        <p data-fr="Personnages, coupes et boutique dans le multiworld. Pas encore de version publique : suis l'avancement sur le Discord."
-           data-en="Characters, cups and shop in the multiworld. No public release yet: follow the progress on the Discord.">Personnages, coupes et boutique dans le multiworld. Pas encore de version publique : suis l'avancement sur le Discord.</p>
+        <p data-fr="Personnages, coupes et boutique dans le multiworld. Pas encore de version publique : suis l'avancement sur le Discord." data-en="Characters, cups and shop in the multiworld. No public release yet: follow the progress on the Discord.">Personnages, coupes et boutique dans le multiworld. Pas encore de version publique : suis l'avancement sur le Discord.</p>
+        
+        <div class="row"><a class="btn sm ghost" href="https://discord.gg/yqKUMMkWhr" target="_blank" rel="noopener" data-fr="Suivre sur Discord" data-en="Follow on Discord">Suivre sur Discord</a></div>
       </div>
-    </article>
-
-  </div>
+    </article></div>
 </section>
 
 <section id="comment">
@@ -146,8 +116,7 @@
 <section id="aide" class="cta">
   <div>
     <h2 data-fr="Un problème ?" data-en="Having a problem?">Un problème ?</h2>
-    <p data-fr="Ces projets ne sont pas affiliés à Archipelago : ne demande pas d'aide sur le Discord officiel d'Archipelago. Rejoins notre Discord ou ouvre un rapport (issue) sur la page GitHub du projet. Le bouton « Rapport de bug » des launchers prépare les journaux à joindre."
-       data-en="These projects are not affiliated with Archipelago: please don't ask for help on the official Archipelago Discord. Join our Discord or open an issue on the project's GitHub page. The launchers' “Bug report” button gathers the logs to attach.">Ces projets ne sont pas affiliés à Archipelago : ne demande pas d'aide sur le Discord officiel d'Archipelago. Rejoins notre Discord ou ouvre un rapport (issue) sur la page GitHub du projet. Le bouton « Rapport de bug » des launchers prépare les journaux à joindre.</p>
+    <p data-fr="Ces projets ne sont pas affiliés à Archipelago : ne demande pas d'aide sur le Discord officiel d'Archipelago. Rejoins notre Discord ou ouvre un rapport (issue) sur la page GitHub du projet. Le bouton « Rapport de bug » des launchers prépare les journaux à joindre." data-en="These projects are not affiliated with Archipelago: please don't ask for help on the official Archipelago Discord. Join our Discord or open an issue on the project's GitHub page. The launchers' “Bug report” button gathers the logs to attach.">Ces projets ne sont pas affiliés à Archipelago : ne demande pas d'aide sur le Discord officiel d'Archipelago. Rejoins notre Discord ou ouvre un rapport (issue) sur la page GitHub du projet. Le bouton « Rapport de bug » des launchers prépare les journaux à joindre.</p>
   </div>
   <div class="row">
     <a class="btn" href="https://discord.gg/yqKUMMkWhr" target="_blank" rel="noopener">Discord</a>
@@ -158,52 +127,22 @@
 <section id="credits">
   <h2 data-fr="Crédits" data-en="Credits">Crédits</h2>
   <div class="cols">
-    <div class="box">
-      <h4 data-fr="Projets" data-en="Projects">Projets</h4>
-      <p data-fr="Par <b>Snokayy</b>. Outils utilisés : <a href='https://archipelago.gg' target='_blank' rel='noopener'>Archipelago</a>, <a href='https://github.com/UE4SS-RE/RE-UE4SS' target='_blank' rel='noopener'>UE4SS</a>, <a href='https://github.com/praydog/REFramework' target='_blank' rel='noopener'>REFramework</a>, <a href='https://github.com/black-sliver/lua-apclientpp' target='_blank' rel='noopener'>lua-apclientpp</a>, <a href='https://github.com/black-sliver/PopTracker' target='_blank' rel='noopener'>PopTracker</a>."
-         data-en="By <b>Snokayy</b>. Tools used: <a href='https://archipelago.gg' target='_blank' rel='noopener'>Archipelago</a>, <a href='https://github.com/UE4SS-RE/RE-UE4SS' target='_blank' rel='noopener'>UE4SS</a>, <a href='https://github.com/praydog/REFramework' target='_blank' rel='noopener'>REFramework</a>, <a href='https://github.com/black-sliver/lua-apclientpp' target='_blank' rel='noopener'>lua-apclientpp</a>, <a href='https://github.com/black-sliver/PopTracker' target='_blank' rel='noopener'>PopTracker</a>.">Par <b>Snokayy</b>.</p>
-    </div>
-    <div class="box">
-      <h4 data-fr="IA" data-en="AI">IA</h4>
-      <p data-fr="L'IA est utilisée pour ces projets ; c'est du vibe coding, mais chaque code est examiné par un humain pour vérifier que tout est en ordre."
-         data-en="AI is used for these projects; it is vibe coding, but every piece of code is reviewed by a human to make sure everything is in order.">L'IA est utilisée pour ces projets ; c'est du vibe coding, mais chaque code est examiné par un humain pour vérifier que tout est en ordre.</p>
-    </div>
-    <div class="box">
-      <h4 data-fr="Mentions" data-en="Notice">Mentions</h4>
-      <p data-fr="Projets de fan indépendants, non affiliés à Archipelago, Capcom, Scott Cawthon, Steel Wool Studios, Insomniac Games, Sony, CyberConnect2 ou Bandai Namco. Aucun fichier des jeux n'est distribué : il faut posséder le jeu. Les images des jeux appartiennent à leurs ayants droit."
-         data-en="Independent fan projects, not affiliated with Archipelago, Capcom, Scott Cawthon, Steel Wool Studios, Insomniac Games, Sony, CyberConnect2 or Bandai Namco. No game files are distributed: you need to own the game. Game images belong to their respective owners.">Projets de fan indépendants.</p>
-    </div>
+    <div class="box"><h4 data-fr="Projets" data-en="Projects">Projets</h4>
+      <p data-fr="Par <b>Snokayy</b>. Outils utilisés : <a href='https://archipelago.gg' target='_blank' rel='noopener'>Archipelago</a>, <a href='https://github.com/UE4SS-RE/RE-UE4SS' target='_blank' rel='noopener'>UE4SS</a>, <a href='https://github.com/praydog/REFramework' target='_blank' rel='noopener'>REFramework</a>, <a href='https://github.com/black-sliver/lua-apclientpp' target='_blank' rel='noopener'>lua-apclientpp</a>, <a href='https://github.com/black-sliver/PopTracker' target='_blank' rel='noopener'>PopTracker</a>." data-en="By <b>Snokayy</b>. Tools used: <a href='https://archipelago.gg' target='_blank' rel='noopener'>Archipelago</a>, <a href='https://github.com/UE4SS-RE/RE-UE4SS' target='_blank' rel='noopener'>UE4SS</a>, <a href='https://github.com/praydog/REFramework' target='_blank' rel='noopener'>REFramework</a>, <a href='https://github.com/black-sliver/lua-apclientpp' target='_blank' rel='noopener'>lua-apclientpp</a>, <a href='https://github.com/black-sliver/PopTracker' target='_blank' rel='noopener'>PopTracker</a>.">Par <b>Snokayy</b>.</p></div>
+    <div class="box"><h4 data-fr="IA" data-en="AI">IA</h4>
+      <p data-fr="L'IA est utilisée pour ces projets ; c'est du vibe coding, mais chaque code est examiné par un humain pour vérifier que tout est en ordre." data-en="AI is used for these projects; it is vibe coding, but every piece of code is reviewed by a human to make sure everything is in order.">L'IA est utilisée pour ces projets ; c'est du vibe coding, mais chaque code est examiné par un humain pour vérifier que tout est en ordre.</p></div>
+    <div class="box"><h4 data-fr="Mentions" data-en="Notice">Mentions</h4>
+      <p data-fr="Projets de fan indépendants, non affiliés à Archipelago, Capcom, Scott Cawthon, Steel Wool Studios, Insomniac Games, Sony, CyberConnect2 ou Bandai Namco. Aucun fichier des jeux n'est distribué : il faut posséder le jeu. Les images des jeux appartiennent à leurs ayants droit." data-en="Independent fan projects, not affiliated with Archipelago, Capcom, Scott Cawthon, Steel Wool Studios, Insomniac Games, Sony, CyberConnect2 or Bandai Namco. No game files are distributed: you need to own the game. Game images belong to their respective owners.">Projets de fan indépendants, non affiliés à Archipelago, Capcom, Scott Cawthon, Steel Wool Studios, Insomniac Games, Sony, CyberConnect2 ou Bandai Namco. Aucun fichier des jeux n'est distribué : il faut posséder le jeu. Les images des jeux appartiennent à leurs ayants droit.</p></div>
   </div>
 </section>
 </main>
-
 <footer>
   <div class="wrap foot">
-    <a class="brand" href="#"><span class="mark">S</span><span>Snokayy</span></a>
-    <span class="muted" data-fr="Non affilié à Archipelago." data-en="Not affiliated with Archipelago.">Non affilié à Archipelago.</span>
+    <a class="brand" href="index.html"><span class="mark">S</span><span>Snokayy</span></a>
+    <span class="muted" data-fr="Projets de fan indépendants, non affiliés à Archipelago." data-en="Independent fan projects, not affiliated with Archipelago.">Projets de fan indépendants, non affiliés à Archipelago.</span>
     <span><a href="https://discord.gg/yqKUMMkWhr" target="_blank" rel="noopener">Discord</a> · <a href="https://github.com/Snokay" target="_blank" rel="noopener">GitHub</a></span>
   </div>
 </footer>
-
-<script>
-const btn = document.getElementById('lang');
-function setLang(l) {
-  document.documentElement.lang = l;
-  document.querySelectorAll('[data-' + l + ']').forEach(e => e.innerHTML = e.dataset[l]);
-  btn.textContent = l === 'fr' ? 'EN' : 'FR';
-  localStorage.setItem('lang', l);
-}
-btn.onclick = () => setLang(document.documentElement.lang === 'fr' ? 'en' : 'fr');
-setLang(localStorage.getItem('lang') || (navigator.language.startsWith('fr') ? 'fr' : 'en'));
-
-document.querySelectorAll('.filters button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.filters button').forEach(x => x.classList.toggle('on', x === b));
-  document.querySelectorAll('.card').forEach(c => c.hidden = b.dataset.filter !== 'all' && c.dataset.kind !== b.dataset.filter);
-});
-
-const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { threshold: .12 });
-document.querySelectorAll('.card, .steps li, .cta, .box').forEach(e => { e.classList.add('reveal'); io.observe(e); });
-document.addEventListener('scroll', () => document.querySelector('.top').classList.toggle('scrolled', scrollY > 10), { passive: true });
-</script>
+<script src="site.js"></script>
 </body>
 </html>
