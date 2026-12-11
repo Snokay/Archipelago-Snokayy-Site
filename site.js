@@ -7,7 +7,9 @@ function setLang(l) {
   localStorage.setItem('lang', l);
 }
 langBtn.onclick = () => setLang(document.documentElement.lang === 'fr' ? 'en' : 'fr');
-setLang(localStorage.getItem('lang') || (navigator.language.startsWith('fr') ? 'fr' : 'en'));
+// Anglais par défaut ; français si le navigateur est en français (ou si le visiteur l'a choisi)
+const browserFr = (navigator.languages || [navigator.language]).some(l => /^fr\b/i.test(l || ''));
+setLang(localStorage.getItem('lang') || (browserFr ? 'fr' : 'en'));
 
 // Filtres (page Tous les projets) : un groupe sans carte visible est masqué
 document.querySelectorAll('.filters button').forEach(b => b.onclick = () => {

@@ -1,6 +1,7 @@
 """Génère index.html (accueil : carrousel + projets à la une, 6 max) et projets.html (tous les projets, groupés).
 Ajouter un projet = ajouter une entrée dans PROJECTS puis lancer : python build.py"""
 
+import re
 from pathlib import Path
 
 DISCORD = "https://discord.gg/yqKUMMkWhr"
@@ -93,20 +94,23 @@ def page(title, active, body, extra_js=""):
     links = "".join(f'<a href="{h}"{" class=\"on\"" if a and a == active else ""} data-fr="{fr}" data-en="{en}">{fr}</a>'
                     for h, fr, en, a in nav)
     return f'''<!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="Mondes Archipelago et mods de Snokayy : Resident Evil Village, FNaF Security Breach, Ratchet &amp; Clank, Secret of the Mimic.">
+<meta name="description" content="Archipelago worlds and mods by Snokayy: Resident Evil Village, FNaF Security Breach, Ratchet &amp; Clank, Secret of the Mimic.">
 <meta property="og:title" content="Snokayy · Archipelago &amp; mods">
-<meta property="og:image" content="assets/banner_re8.jpg">
+<meta property="og:image" content="assets/logo.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="{active}">
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="index.html"><span class="mark">S</span><span>Snokayy<small>Archipelago &amp; mods</small></span></a>
+    <a class="brand" href="index.html"><img class="mark" src="assets/logo_sm.png" alt=""><span>Snokayy<small>Archipelago &amp; mods</small></span></a>
     <nav>{links}
       <button id="lang" class="lang" aria-label="Language">EN</button>
       <a class="btn sm" href="{DISCORD}" target="_blank" rel="noopener">Discord</a>
@@ -116,7 +120,7 @@ def page(title, active, body, extra_js=""):
 {body}
 <footer>
   <div class="wrap foot">
-    <a class="brand" href="index.html"><span class="mark">S</span><span>Snokayy</span></a>
+    <a class="brand" href="index.html"><img class="mark" src="assets/logo_sm.png" alt=""><span>Snokayy</span></a>
     {t("Projets de fan indépendants, non affiliés à Archipelago.", "Independent fan projects, not affiliated with Archipelago.", cls="muted")}
     <span><a href="{DISCORD}" target="_blank" rel="noopener">Discord</a> · <a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a></span>
   </div>
@@ -152,7 +156,7 @@ def index():
     <dl class="stats">
       <div><dt>{len(PROJECTS)}</dt><dd data-fr="projets" data-en="projects">projets</dd></div>
       <div><dt>{n_ap}</dt><dd data-fr="mondes Archipelago" data-en="Archipelago worlds">mondes Archipelago</dd></div>
-      <div><dt>1&nbsp;clic</dt><dd data-fr="installation et mises à jour" data-en="setup and updates">installation et mises à jour</dd></div>
+      <div><dt data-fr="1&nbsp;clic" data-en="1&nbsp;click">1&nbsp;clic</dt><dd data-fr="installation et mises à jour" data-en="setup and updates">installation et mises à jour</dd></div>
       <div><dt>FR · EN</dt><dd data-fr="launchers et guides" data-en="launchers and guides">launchers et guides</dd></div>
     </dl>
   </div>
@@ -242,8 +246,14 @@ def all_projects():
     return page("Tous les projets · Snokayy", "all", body)
 
 
+def english(html):
+    """Texte anglais par défaut dans le HTML (le script passe en français si le navigateur est en français)."""
+    pat = re.compile(r'(<(\w+)\b[^>]*?\bdata-en="([^"]*)"[^>]*>)(.*?)(</\2>)', re.S)
+    return pat.sub(lambda m: m.group(1) + m.group(3) + m.group(5), html)
+
+
 if __name__ == "__main__":
     here = Path(__file__).parent
-    (here / "index.html").write_text(index(), encoding="utf-8")
-    (here / "projets.html").write_text(all_projects(), encoding="utf-8")
+    (here / "index.html").write_text(english(index()), encoding="utf-8")
+    (here / "projets.html").write_text(english(all_projects()), encoding="utf-8")
     print("index.html + projets.html générés")

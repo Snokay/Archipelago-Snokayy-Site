@@ -22,10 +22,8 @@ a:hover { color: #d2b6ff; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--text); font-weight: 700; font-size: 1.05rem; line-height: 1.1; }
 .brand:hover { color: var(--text); }
 .brand small { display: block; font-weight: 500; font-size: .72rem; color: var(--muted); letter-spacing: .02em; }
-.mark {
-  width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; font-weight: 800; color: #12091c;
-  background: linear-gradient(135deg, var(--a1), var(--a2)); box-shadow: 0 6px 20px -6px var(--a2);
-}
+.mark { width: 42px; height: 42px; object-fit: contain; filter: drop-shadow(0 4px 14px rgba(184, 140, 255, .45)); transition: transform .3s; }
+.brand:hover .mark { transform: rotate(-8deg) scale(1.06); }
 nav { display: flex; align-items: center; gap: 26px; }
 nav > a:not(.btn) { color: var(--muted); font-size: .92rem; font-weight: 500; }
 nav > a:not(.btn):hover, nav > a.on { color: var(--text); }
