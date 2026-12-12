@@ -8,9 +8,9 @@ DISCORD = "https://discord.gg/yqKUMMkWhr"
 GITHUB = "https://github.com/Snokay"
 MAX_FEATURED = 6
 
-# kind : ap (monde Archipelago) ou mod ; status : alpha, beta, stable, dev (pas encore publié)
+# kind : ap (monde Archipelago) ou mod ; status : alpha, beta, stable, standby (en pause, note_fr/note_en), dev (pas encore publié)
 PROJECTS = [
-    dict(id="re8", kind="ap", status="alpha", featured=True, color="#c8a86a",
+    dict(id="re8", kind="ap", status="beta", featured=True, color="#c8a86a",
          title="Resident Evil Village", platform="PC · Steam",
          banner="banner_re8.jpg", hero="hero_re8.jpg", logo="re8.png", wide=True,
          fr="Objets, trésors et armes du village mélangés dans le multiworld. Objectif au choix : Mère Miranda ou les quatre Seigneurs.",
@@ -18,7 +18,7 @@ PROJECTS = [
          tools="REFramework · lua-apclientpp · PopTracker",
          download="https://github.com/Snokay/Archipelago-RE-Village/releases/latest",
          guide="https://github.com/Snokay/Archipelago-RE-Village/blob/main/SETUP_GUIDE.md"),
-    dict(id="sb", kind="ap", status="alpha", featured=True, color="#ff3fa4",
+    dict(id="sb", kind="ap", status="beta", featured=True, color="#ff3fa4",
          title="Five Nights at Freddy's: Security Breach", platform="PC · Steam",
          banner="banner_sb.jpg", hero="hero_sb.jpg", logo="sb.png",
          fr="Le Pizzaplex en randomizer : cartes de sécurité, améliorations de Freddy et cadeaux deviennent des objets Archipelago.",
@@ -26,12 +26,14 @@ PROJECTS = [
          tools="UE4SS · PopTracker",
          download="https://github.com/Snokay/Archipelago-FNAF-SB/releases/latest",
          guide="https://github.com/Snokay/Archipelago-FNAF-SB/blob/main/SETUP_GUIDE.md"),
-    dict(id="tod", kind="ap", status="alpha", featured=True, color="#ff8a2a",
+    dict(id="tod", kind="ap", status="standby", featured=True, color="#ff8a2a",
          title="Ratchet & Clank: Tools of Destruction", platform="PS3 · RPCS3",
          banner="banner_tod.jpg", hero="hero_tod.jpg", logo="tod_logo.png", wide=True,
          fr="Armes progressives, gadgets et planètes en multiworld, jusqu'au Tachyon.",
          en="Progressive weapons, gadgets and planets in the multiworld, all the way to Tachyon.",
          tools="RPCS3 · PopTracker",
+         note_fr="En pause : l'émulateur est trop instable pour le moment.",
+         note_en="On hold: the emulator is too unstable for now.",
          download="https://github.com/Snokay/Archipelago-Ratchet-Clank-TOD/releases"),
     dict(id="sotm", kind="mod", status="stable", featured=True, color="#f5a623",
          title="SuperStar Mod · Secret of the Mimic", platform="PC · Steam",
@@ -49,7 +51,7 @@ PROJECTS = [
 EXTRA_HERO = ["hero_re8_hall.jpg"]  # images en plus pour le carrousel
 
 STATUS = {"alpha": ("Alpha", "Alpha"), "beta": ("Bêta", "Beta"), "stable": ("Disponible", "Available"),
-          "dev": ("En développement", "In development")}
+          "dev": ("En développement", "In development"), "standby": ("En pause", "On hold")}
 KIND = {"ap": "Archipelago", "mod": "Mod"}
 
 
@@ -74,6 +76,8 @@ def card(p, big=False, rev=False):
     if p["status"] == "dev":
         buttons += f'<a class="btn sm ghost" href="{DISCORD}" target="_blank" rel="noopener" data-fr="Suivre sur Discord" data-en="Follow on Discord">Suivre sur Discord</a>'
     tools = f'<p class="tools">{esc(p["tools"])}</p>' if p.get("tools") else ""
+    if p.get("note_fr"):
+        tools += f'\n        <p class="note" data-fr="{esc(p["note_fr"])}" data-en="{esc(p["note_en"])}">{esc(p["note_fr"])}</p>'
     return f'''
     <article class="card{" big" if big else ""}{" rev" if rev else ""}{" soon" if p["status"] == "dev" else ""}" data-kind="{p["kind"]}" style="--c:{p["color"]}">
       <div class="banner"><img src="assets/{p["banner"]}" alt="{esc(p["title"])}" loading="lazy">{logo}{badge}</div>
@@ -203,7 +207,7 @@ def index():
     <div class="box">{t("Projets", "Projects", "h4")}
       <p data-fr="Par <b>Snokayy</b>. Outils utilisés : {TOOLS}." data-en="By <b>Snokayy</b>. Tools used: {TOOLS}.">Par <b>Snokayy</b>.</p></div>
     <div class="box">{t("IA", "AI", "h4")}
-      {t("L'IA est utilisée pour ces projets ; c'est du vibe coding, mais chaque code est examiné par un humain pour vérifier que tout est en ordre.", "AI is used for these projects; it is vibe coding, but every piece of code is reviewed by a human to make sure everything is in order.", "p")}</div>
+      {t("Ces projets sont développés avec l'aide d'une IA (Claude). Ce n'est pas du vibe coding : je relis et vérifie le code, et les versions sont testées en jeu, par moi ou par les joueurs testeurs.", "These projects are developed with AI assistance (Claude). This is not vibe coding: I review and verify the code, and releases are tested in-game, by me or by player testers.", "p")}</div>
     <div class="box">{t("Mentions", "Notice", "h4")}
       {t("Projets de fan indépendants, non affiliés à Archipelago, Capcom, Scott Cawthon, Steel Wool Studios, Insomniac Games, Sony, CyberConnect2 ou Bandai Namco. Aucun fichier des jeux n'est distribué : il faut posséder le jeu. Les images des jeux appartiennent à leurs ayants droit.", "Independent fan projects, not affiliated with Archipelago, Capcom, Scott Cawthon, Steel Wool Studios, Insomniac Games, Sony, CyberConnect2 or Bandai Namco. No game files are distributed: you need to own the game. Game images belong to their respective owners.", "p")}</div>
   </div>

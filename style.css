@@ -110,6 +110,7 @@ h4 { margin: 0 0 6px; font-size: 1rem; }
 .body p { color: var(--muted); margin: 0 0 14px; font-size: .94rem; }
 .body .row { margin-top: auto; padding-top: 4px; }
 .tools { font-size: .78rem !important; letter-spacing: .02em; color: var(--dim) !important; }
+.note { font-size: .82rem !important; color: #ffb347 !important; border-left: 3px solid #ffb347; padding-left: .6em; margin-top: .4em; }
 .tags { display: flex; gap: 6px; flex-wrap: wrap; }
 .tag { font-size: .7rem; font-weight: 650; padding: 3px 9px; border-radius: 6px; background: var(--surface2); color: var(--muted); border: 1px solid var(--border); }
 .tag.hl { color: var(--c); border-color: color-mix(in srgb, var(--c) 40%, transparent); background: color-mix(in srgb, var(--c) 10%, transparent); }
