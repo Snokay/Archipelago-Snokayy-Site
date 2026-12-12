@@ -43,3 +43,4 @@ document.querySelectorAll('.card, .steps li, .cta, .box').forEach(e => { e.class
 const topBar = document.querySelector('.top');
 const onScroll = () => topBar.classList.toggle('scrolled', scrollY > 10 || document.body.classList.contains('all'));
 document.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+document.addEventListener('click', e => document.querySelectorAll('details.dl[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));

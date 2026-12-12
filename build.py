@@ -41,7 +41,8 @@ PROJECTS = [
          fr="Une difficulté extrême pour FNaF: Secret of the Mimic, inspirée du Superstar Mode de blanana pour Security Breach.",
          en="An extreme difficulty for FNaF: Secret of the Mimic, inspired by blanana's Superstar Mode for Security Breach.",
          tools="UE4SS",
-         download="https://github.com/Snokay/SuperStar-Mod-FNAFSOTM/releases/latest"),
+         download="https://github.com/Snokay/SuperStar-Mod-FNAFSOTM/releases/latest",
+         nexus="https://www.nexusmods.com/fivenightsatfreddyssecretofthemimic/mods/12"),
     dict(id="naruto", kind="ap", status="dev", featured=True, color="#ff7a1a",
          title="Naruto Shippuden: Ultimate Ninja Storm 3 Full Burst", platform="PC · Steam",
          banner="banner_naruto.jpg", hero="hero_naruto.jpg",
@@ -69,7 +70,11 @@ def card(p, big=False, rev=False):
     logo = f'<img class="logo{" wide" if p.get("wide") else ""}" src="assets/{p["logo"]}" alt="">' if p.get("logo") else ""
     badge = t("Bientôt", "Coming soon", cls="badge") if p["status"] == "dev" else ""
     buttons = ""
-    if p.get("download"):
+    if p.get("download") and p.get("nexus"):
+        buttons += (f'<details class="dl"><summary class="btn sm" data-fr="Télécharger ▾" data-en="Download ▾">Télécharger ▾</summary>'
+                    f'<div class="menu"><a href="{p["download"]}" target="_blank" rel="noopener">GitHub</a>'
+                    f'<a href="{p["nexus"]}" target="_blank" rel="noopener">Nexus Mods</a></div></details>')
+    elif p.get("download"):
         buttons += f'<a class="btn sm" href="{p["download"]}" target="_blank" rel="noopener" data-fr="Télécharger" data-en="Download">Télécharger</a>'
     if p.get("guide"):
         buttons += f'<a class="btn sm ghost" href="{p["guide"]}" target="_blank" rel="noopener" data-fr="Guide d\'installation" data-en="Setup guide">Guide d\'installation</a>'
